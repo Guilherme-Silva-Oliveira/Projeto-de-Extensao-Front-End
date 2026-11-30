@@ -14,6 +14,7 @@ server {
 
     location /api/ {
         proxy_pass http://${BACKEND_HOST}:${BACKEND_PORT}/;
+        proxy_set_header Host $http_host;
     }
 
     location /ia/ {
