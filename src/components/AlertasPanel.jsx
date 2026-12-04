@@ -41,6 +41,35 @@ function AlertasPanel() {
         carregarAlertasVerificacao();
     }, []);
 
+    async function marcarAlertaVerificacaoResolvido(alerta) {
+        if (alerta.id == null || alerta.resolvido) return;
+
+        try {
+            await api.put(`/v1/frontend/alertas-verificacao/${alerta.id}/resolver`);
+            setAlertasVerificacao((anteriores) =>
+                anteriores.map((item) =>
+                    item.id === alerta.id ? { ...item, resolvido: true } : item
+                )
+            );
+        } catch (error) {
+            console.error("Erro ao resolver alerta de verificação:", error);
+            alert("Não foi possível marcar o alerta de verificação como resolvido.");
+        }
+    }
+
+    function rotuloReferencia(referenciaTipo) {
+        switch (referenciaTipo) {
+            case "SOLICITACAO":
+                return "Solicitação";
+            case "MATERIAL":
+                return "Material";
+            case "ALERTA_DEVOLUCAO":
+                return "Devolução";
+            default:
+                return "Referência";
+        }
+    }
+
     async function marcarAlertaResolvido(alerta) {
         if (alerta.idAlerta == null || alerta.isResolvido) return;
 
@@ -172,12 +201,15 @@ function AlertasPanel() {
                         >
                             <div className="menu-reprovadas-card-topo">
                                 <h3>{alerta.nome || "Alerta de verificação"}</h3>
-                                <span className="alerta-status aberto">
-                                    {alerta.tipo || "Verificação"}
+                                <span className={alerta.resolvido ? "alerta-status resolvido" : "alerta-status aberto"}>
+                                    {alerta.resolvido ? "Resolvido" : "Em aberto"}
                                 </span>
                             </div>
                             <div className="menu-reprovadas-card-conteudo">
                                 <div className="menu-reprovadas-card-textos">
+                                    <p className="menu-reprovadas-professor">
+                                        {alerta.tipo || "Verificação"}
+                                    </p>
                                     <p className="menu-reprovadas-professor">
                                         Criado em: {alerta.dataCriacao
                                             ? new Date(alerta.dataCriacao).toLocaleString("pt-BR")
@@ -186,12 +218,20 @@ function AlertasPanel() {
                                     <p className="menu-reprovadas-descricao">
                                         {alerta.descricao || "Sem descrição."}
                                     </p>
-                                    {(alerta.solicitacao?.idSolicitacao ?? alerta.solicitacao?.id) != null && (
+                                    {alerta.referenciaId != null && (
                                         <p className="menu-reprovadas-professor">
-                                            Solicitação #{alerta.solicitacao.idSolicitacao ?? alerta.solicitacao.id}
+                                            {rotuloReferencia(alerta.referenciaTipo)} #{alerta.referenciaId}
                                         </p>
                                     )}
                                 </div>
+                                <button
+                                    type="button"
+                                    className="menu-reprovadas-resolver"
+                                    disabled={alerta.resolvido}
+                                    onClick={() => marcarAlertaVerificacaoResolvido(alerta)}
+                                >
+                                    {alerta.resolvido ? "Resolvido" : "Resolver"}
+                                </button>
                             </div>
                         </article>
                     ))}
