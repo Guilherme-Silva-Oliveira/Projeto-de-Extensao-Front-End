@@ -20,6 +20,7 @@ server {
 
     location /ia/ {
         proxy_pass http://${IA_HOST}:${IA_PORT}/;
+        proxy_set_header Host $http_host;
     }
 
     # redirect server error pages to the static page /50x.html
