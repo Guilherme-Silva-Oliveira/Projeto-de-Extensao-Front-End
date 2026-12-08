@@ -24,7 +24,7 @@ function NavBar({ mostrarVoltar, mostrarLinks }) {
         { label: "Professor", rota: "/cadastro-professor" },
         { label: "Solicitação", rota: "/solicitar-material" }, // NOVO
         { label: "Tipo de Fornecedor", rota: "/cadastro-tipo-fornecedor" },
-        { label: "Setor do Estoque", rota: "/cadastro-tipo-fornecedor" },
+        { label: "Setor do Estoque", rota: "/cadastro-setor-estoque" },
         { label: "Limite", rota: "/cadastro-limite" },
         { label: "Unidade de Medida", rota: "/cadastro-unidade-medida" },
     ];

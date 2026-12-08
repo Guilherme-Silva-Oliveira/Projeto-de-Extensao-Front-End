@@ -80,7 +80,7 @@ function CadastroFornecedor() {
                     <div className="cadastro-field">
                         <InputForm
                             titulo="Nome do Fornecedor:"
-                            placeholder="Mohamed Neymar do Santos"
+                            placeholder="Pedro Correa dos Santos"
                             value={nomeFornecedor}
                             onChange={(e) => setNomeFornecedor(e.target.value)}
                             required
