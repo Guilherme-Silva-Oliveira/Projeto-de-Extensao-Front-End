@@ -24,6 +24,7 @@ import GerenciarSolicitacoesFinalizadas from "./pages/GerenciarSolicitacoesFinal
 import CadastroLimite from "./pages/CadastroLimite";
 import CadastroUnidadeMedida from "./pages/CadastroUnidadeMedida";
 import MapaMateriais from "./pages/MapaMateriais";
+import CadastroSetorEstoque from "./pages/CadastroSetorEstoque";
 
 const routes = createBrowserRouter([
   {
@@ -69,6 +70,11 @@ const routes = createBrowserRouter([
   {
     path: "/cadastro-fornecedor",
     element: <CadastroFornecedor />,
+    errorElement: <div>erro</div>,
+  },
+  {
+    path: "/cadastro-setor-estoque",
+    element: <CadastroSetorEstoque />,
     errorElement: <div>erro</div>,
   },
   {

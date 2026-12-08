@@ -1,0 +1,8 @@
+@import "./CadastroFornecedor.css";
+
+.cadastro-error {
+    color: #d9534f;
+    font-size: 14px;
+    margin: -5px 0 0;
+    text-align: center;
+}
